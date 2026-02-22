@@ -5,11 +5,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#07070B',
-        charcoal: '#0E0E14',
-        silver: '#C8C6C1',
-        'warm-white': '#F4F2EC',
-        'warm-gray': '#A7A5A0',
+        ink: 'var(--ink)',
+        charcoal: 'var(--charcoal)',
+        silver: 'var(--silver)',
+        'warm-white': 'var(--warm-white)',
+        'warm-gray': 'var(--warm-gray)',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

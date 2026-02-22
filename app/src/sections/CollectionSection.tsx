@@ -2,23 +2,19 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface CollectionSectionProps {
   className?: string;
+  onShowPricing?: () => void;
 }
 
-const services = [
-  { name: 'GEL EXTENSIONS', price: 'FROM €120', image: '/images/gallery_1.jpg' },
-  { name: 'PROSTHETIC SETS', price: 'FROM €180', image: '/images/gallery_sculpture.jpg' },
-  { name: 'OVERLAY REDESIGN', price: 'FROM €90', image: '/images/gallery_2.jpg' },
-  { name: 'MIRROR / CHROME', price: 'FROM €110', image: '/images/service_set.jpg' },
-  { name: 'MATTE ARCHITECTURE', price: 'FROM €100', image: '/images/studio_texture.jpg' },
-  { name: 'REPAIR & RECOVERY', price: 'FROM €60', image: '/images/care_hands.jpg' },
-];
+// Services defined inside component using t()
 
-export default function CollectionSection({ className = '' }: CollectionSectionProps) {
+export default function CollectionSection({ className = '', onShowPricing }: CollectionSectionProps) {
+  const { t } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -39,13 +35,13 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 1.5,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 80%',
-            end: 'top 35%',
-            scrub: 0.5,
+            start: 'top 85%',
+            end: 'top 20%',
+            scrub: 1,
           },
         }
       );
@@ -56,13 +52,13 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
         {
           x: 0,
           opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
+          duration: 1.2,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 70%',
-            end: 'top 40%',
-            scrub: 0.5,
+            start: 'top 75%',
+            end: 'top 25%',
+            scrub: 1,
           },
         }
       );
@@ -75,14 +71,14 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
           {
             x: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: 'power3.out',
+            duration: 1,
+            stagger: 0.1,
+            ease: 'power4.out',
             scrollTrigger: {
               trigger: section,
-              start: 'top 60%',
-              end: 'top 30%',
-              scrub: 0.5,
+              start: 'top 65%',
+              end: 'top 15%',
+              scrub: 1,
             },
           }
         );
@@ -95,13 +91,13 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
           x: 0,
           rotate: -2,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 1.5,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 65%',
-            end: 'top 35%',
-            scrub: 0.5,
+            start: 'top 75%',
+            end: 'top 25%',
+            scrub: 1,
           },
         }
       );
@@ -114,10 +110,14 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
     setMousePos({ x: e.clientX, y: e.clientY });
   };
 
-  const scrollToBooking = () => {
-    const bookingSection = document.querySelector('#booking');
-    if (bookingSection) {
-      bookingSection.scrollIntoView({ behavior: 'smooth' });
+  const handleCtaClick = () => {
+    if (onShowPricing) {
+      onShowPricing();
+    } else {
+      const bookingSection = document.querySelector('#booking');
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -136,16 +136,23 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
         {/* Panel header */}
         <div ref={headerRef} className="mb-16 opacity-0">
           <h2 className="heading-display text-4xl md:text-6xl text-warm-white mb-6">
-            THE COLLECTION
+            {t('collection.title', 'THE COLLECTION')}
           </h2>
           <p className="text-body text-warm-gray max-w-md">
-            Choose a direction. We'll refine the shape, surface, and finish to match your palette.
+            {t('collection.subtitle', "Choose a direction. We'll refine the shape, surface, and finish to match your palette.")}
           </p>
         </div>
 
         {/* Service list */}
         <div ref={listRef} className="w-full md:w-[40vw]">
-          {services.map((service, index) => (
+          {[
+            { key: 'gel_extensions', image: '/images/gallery_1.jpg' },
+            { key: 'prosthetic_sets', image: '/images/gallery_sculpture.jpg' },
+            { key: 'overlay_redesign', image: '/images/gallery_2.jpg' },
+            { key: 'mirror_chrome', image: '/images/service_set.jpg' },
+            { key: 'matte_arc', image: '/images/studio_texture.jpg' },
+            { key: 'repair', image: '/images/care_hands.jpg' },
+          ].map((service, index) => (
             <div
               key={index}
               className="service-item group"
@@ -154,21 +161,21 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
             >
               <div className="flex justify-between items-center">
                 <span className="service-name heading-display text-xl md:text-2xl text-warm-white transition-colors duration-300">
-                  {service.name}
+                  {t(`collection.services.${service.key}.name` as any)}
                 </span>
                 <span className="text-mono text-warm-gray">
-                  {service.price}
+                  {t(`collection.services.${service.key}.price` as any)}
                 </span>
               </div>
             </div>
           ))}
-          
+
           {/* CTA */}
           <button
-            onClick={scrollToBooking}
+            onClick={handleCtaClick}
             className="mt-12 btn-pill"
           >
-            Request a consultation
+            {t('collection.cta', 'Request a consultation')}
             <ArrowRight size={16} />
           </button>
         </div>
@@ -198,8 +205,15 @@ export default function CollectionSection({ className = '' }: CollectionSectionP
           }}
         >
           <img
-            src={services[hoveredIndex].image}
-            alt={services[hoveredIndex].name}
+            src={[
+              '/images/gallery_1.jpg',
+              '/images/gallery_sculpture.jpg',
+              '/images/gallery_2.jpg',
+              '/images/service_set.jpg',
+              '/images/studio_texture.jpg',
+              '/images/care_hands.jpg'
+            ][hoveredIndex]}
+            alt="Preview"
             className="w-full h-full object-cover"
           />
         </div>

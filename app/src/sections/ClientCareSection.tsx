@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,14 +10,10 @@ interface ClientCareSectionProps {
   className?: string;
 }
 
-const policies = [
-  'Single-use files and bits',
-  'Full sanitation between clients',
-  'Patch tests available',
-  '48-hour adjustment policy',
-];
+// Policies defined below
 
 export default function ClientCareSection({ className = '' }: ClientCareSectionProps) {
+  const { t } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
   const imageCardRef = useRef<HTMLDivElement>(null);
@@ -34,13 +31,13 @@ export default function ClientCareSection({ className = '' }: ClientCareSectionP
         {
           x: 0,
           opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
+          duration: 1.2,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 80%',
-            end: 'top 50%',
-            scrub: 0.5,
+            start: 'top 85%',
+            end: 'top 30%',
+            scrub: 1,
           },
         }
       );
@@ -52,13 +49,13 @@ export default function ClientCareSection({ className = '' }: ClientCareSectionP
           x: 0,
           rotate: 2,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 1.5,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 75%',
-            end: 'top 45%',
-            scrub: 0.5,
+            start: 'top 80%',
+            end: 'top 25%',
+            scrub: 1,
           },
         }
       );
@@ -71,14 +68,14 @@ export default function ClientCareSection({ className = '' }: ClientCareSectionP
           {
             y: 0,
             opacity: 1,
-            stagger: 0.1,
-            duration: 0.6,
-            ease: 'power3.out',
+            stagger: 0.15,
+            duration: 1,
+            ease: 'power4.out',
             scrollTrigger: {
               trigger: section,
-              start: 'top 65%',
-              end: 'top 35%',
-              scrub: 0.5,
+              start: 'top 70%',
+              end: 'top 15%',
+              scrub: 1,
             },
           }
         );
@@ -100,10 +97,10 @@ export default function ClientCareSection({ className = '' }: ClientCareSectionP
           className="w-full md:w-[44vw] mb-12 opacity-0"
         >
           <h2 className="heading-display text-[clamp(2.5rem,5vw,4.5rem)] text-warm-white mb-6">
-            CLIENT CARE
+            {t('care.title', 'CLIENT CARE')}
           </h2>
           <p className="text-body text-warm-gray text-lg">
-            Hygiene-first. Detail-obsessed. Always gentle.
+            {t('care.subtitle', 'Hygiene-first. Detail-obsessed. Always gentle.')}
           </p>
         </div>
 
@@ -125,7 +122,12 @@ export default function ClientCareSection({ className = '' }: ClientCareSectionP
           ref={listRef}
           className="w-full md:w-[40vw] flex flex-col gap-6"
         >
-          {policies.map((policy, index) => (
+          {[
+            t('care.p1', 'Single-use files and bits'),
+            t('care.p2', 'Full sanitation between clients'),
+            t('care.p3', 'Patch tests available'),
+            t('care.p4', '48-hour adjustment policy')
+          ].map((policy, index) => (
             <div
               key={index}
               className="flex items-center gap-4 opacity-0"

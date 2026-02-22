@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useTranslation } from 'react-i18next';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -8,14 +9,10 @@ interface FooterSectionProps {
   className?: string;
 }
 
-const footerLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'Collection', href: '#collection' },
-  { label: 'Process', href: '#process' },
-  { label: 'Booking', href: '#booking' },
-];
+// Footer links populated inside component
 
 export default function FooterSection({ className = '' }: FooterSectionProps) {
+  const { t } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -30,13 +27,13 @@ export default function FooterSection({ className = '' }: FooterSectionProps) {
         {
           y: 0,
           opacity: 1,
-          duration: 0.6,
-          ease: 'power3.out',
+          duration: 1.2,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 90%',
-            end: 'top 70%',
-            scrub: 0.5,
+            start: 'top 95%',
+            end: 'top 50%',
+            scrub: 1,
           },
         }
       );
@@ -68,7 +65,7 @@ export default function FooterSection({ className = '' }: FooterSectionProps) {
             NOIR ATELIER
           </h2>
           <p className="text-body text-warm-gray">
-            Sculptural nails and prosthetic finishes.
+            {t('footer.description', 'Sculptural nails and prosthetic finishes.')}
           </p>
         </div>
 
@@ -79,7 +76,12 @@ export default function FooterSection({ className = '' }: FooterSectionProps) {
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           {/* Links */}
           <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-            {footerLinks.map((link, index) => (
+            {[
+              { label: t('nav.home', 'Home'), href: '#hero' },
+              { label: t('nav.collection', 'Collection'), href: '#collection' },
+              { label: t('nav.process', 'Process'), href: '#process' },
+              { label: t('nav.booking', 'Booking'), href: '#booking' },
+            ].map((link, index) => (
               <a
                 key={index}
                 href={link.href}
@@ -93,7 +95,7 @@ export default function FooterSection({ className = '' }: FooterSectionProps) {
 
           {/* Legal */}
           <div className="text-mono text-warm-gray/60">
-            © 2026 NOIR ATELIER. All rights reserved.
+            {t('footer.rights', '© 2026 NOIR ATELIER. All rights reserved.')}
           </div>
         </div>
       </div>
